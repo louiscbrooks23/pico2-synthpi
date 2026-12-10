@@ -37,7 +37,7 @@ Further hardware information is available in [`hardware/README.md`](hardware/REA
 | [`hardware/`](hardware/) | Schematic, PCB, BOM and assembly files for the DSP board and control board (v0.2), and the hardware documentation | CERN-OHL-S-2.0 |
 
 ## Status and to-do
-- The hardware has been tested on the prototype boards, apart from the microSD card-detect polarity (see the known issues below); test code is not provided.
+- The hardware has been tested on the prototype boards; test code is not provided. One fix in these design files, the microSD card-detect pull-up (R35), was added after the prototypes were built (see the known issues in the hardware README).
 - Almost all components on the DSP board were assembled with JLCPCB PCBA. I ended up soldering a few components myself that were easy and would have cost a few dollars more with PCBA (jacks, electrolytic capacitors and the ferrite bead). The control board was entirely hand-soldered, mostly with through-hole parts; the only tricky part was the MCP23008, but with enough flux it was fine.
 - I made a mistake with the buttons on the control board: the button footprint is for the Kailh CPG135001D01, a low-profile (Choc v1) key switch. It is worth changing the footprint to standard key switches if you build it, since these switches are not always easy to get.
 - Known issues and ideas for the next revision are listed in [`hardware/README.md`, section 12](hardware/README.md#12-known-issues-in-this-revision).
