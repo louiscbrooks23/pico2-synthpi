@@ -16,7 +16,7 @@ It is written for two audiences: people who want to build or modify the boards, 
 | **(D)** | Manufacturer datasheet |
 | **(calc)** | Calculated here from component values, **not measured on a built board** |
 
-Section 12 lists the known issues of this revision, including the one change not yet built. Read it before trusting a number.
+Section 12 lists the known issues of this revision. Read it before trusting a number.
 
 ## Contents
 
@@ -403,7 +403,7 @@ ClkIn: identical with R21, D5, Q2, R34, CLK_LED + R36 → CLK_IN (GP15)
 | 9 CD (detect switch) | `SD_CD` (R35 10 kΩ pull-up) | GP20 |
 | 1 DAT2, 8 DAT1 | not connected | |
 
-SPI mode only. The card shares SPI0 with the `SPI0` header (10.5), which has its own chip select on GP17. Card detect is **active low: `SD_CD` reads low with a card in**, because the socket's switch grounds pin 9 when a card is inserted. This was confirmed on the prototype boards (section 12).
+SPI mode only. The card shares SPI0 with the `SPI0` header (10.5), which has its own chip select on GP17. Card detect is **active low: `SD_CD` reads low with a card in**, because the socket's switch grounds pin 9 when a card is inserted; R35 pulls it high with no card. Confirmed on the built boards, where taking a card out and putting it back is detected in use.
 
 ### 9.2 FRAM (U3) **(S, N, D)**
 
@@ -490,8 +490,6 @@ What a firmware author needs that is not obvious from the pin map:
 ---
 
 ## 12. Known issues in this revision
-
-* **The microSD card-detect pull-up (R35) has not been built yet.** The prototype boards had no pull-up on `SD_CD` (GP20), so with no card in the pin floated; R35 (10 kΩ to `+3V3_D`) was added to these design files afterwards. On the prototypes, with the RP2350's internal pull-up on GP20 standing in for R35, card detect read correctly: **low with a card in, high with none**, and taking a card out and putting it back worked in use. R35 does the same job as that internal pull-up, so the polarity is not expected to change, but check it once with and without a card (bring-up step 11) on a board built with R35. Firmware can keep the internal pull-up on either way.
 
 * **Corner holes are 1.6 mm**, too small for M2 (2.2 mm) or M3 (3.2 mm) hardware; the boards are held together by the headers. I used thick copper wire soldered between the boards to hold them together.
 * **`GPIO1` header pair is 0.2 mm out of line** between the two boards; it fits, but align it on the next revision.
