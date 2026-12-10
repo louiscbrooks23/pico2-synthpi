@@ -16,7 +16,7 @@ It is written for two audiences: people who want to build or modify the boards, 
 | **(D)** | Manufacturer datasheet |
 | **(calc)** | Calculated here from component values, **not measured on a built board** |
 
-Section 12 lists what is still unverified and the known issues of this revision. Read it before trusting a number.
+Section 12 lists the known issues of this revision, including the one behaviour not yet confirmed on a built board. Read it before trusting a number.
 
 ## Contents
 
@@ -31,9 +31,10 @@ Section 12 lists what is still unverified and the known issues of this revision.
 9. [Storage: microSD and FRAM](#9-storage-microsd-and-fram)
 10. [Control board and headers](#10-control-board-and-headers)
 11. [Notes for firmware](#11-notes-for-firmware)
-12. [Bring-up checklist and test points](#13-bring-up-checklist-and-test-points)
-13. [Parts and manufacturing](#14-parts-and-manufacturing)
-14. [Licence and credits](#15-licence-and-credits)
+12. [Known issues in this revision](#12-known-issues-in-this-revision)
+13. [Bring-up checklist and test points](#13-bring-up-checklist-and-test-points)
+14. [Parts and manufacturing](#14-parts-and-manufacturing)
+15. [Licence and credits](#15-licence-and-credits)
 
 ---
 
@@ -402,7 +403,7 @@ ClkIn: identical with R21, D5, Q2, R34, CLK_LED + R36 → CLK_IN (GP15)
 | 9 CD (detect switch) | `SD_CD` (R35 10 kΩ pull-up) | GP20 |
 | 1 DAT2, 8 DAT1 | not connected | |
 
-SPI mode only. The card shares SPI0 with the `SPI0` header (10.4), which has its own chip select on GP17. The card-detect polarity has not been confirmed (section 12).
+SPI mode only. The card shares SPI0 with the `SPI0` header (10.5), which has its own chip select on GP17. The card-detect polarity has not been confirmed (section 12).
 
 ### 9.2 FRAM (U3) **(S, N, D)**
 
@@ -488,7 +489,9 @@ What a firmware author needs that is not obvious from the pin map:
 
 ---
 
-## 12. Known issues in this revision:
+## 12. Known issues in this revision
+
+* **microSD card-detect polarity is not confirmed.** `SD_CD` (GP20) has a 10 kΩ pull-up, but whether it reads low or high with a card inserted has not been checked on a built board. Check it with and without a card (bring-up step 11) before relying on it.
 
 * **Corner holes are 1.6 mm**, too small for M2 (2.2 mm) or M3 (3.2 mm) hardware; the boards are held together by the headers. I used thick copper wire soldered between the boards to hold them together.
 * **`GPIO1` header pair is 0.2 mm out of line** between the two boards; it fits, but align it on the next revision.
